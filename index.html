@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Jeremy Iván Pedraza Hernández - Líder Técnico en Desarrollo de Software | Full Stack Engineer">
+    <meta name="author" content="Jeremy Iván Pedraza Hernández">
+    <meta name="keywords" content="Desarrollador Full Stack, Laravel, NestJS, React, Vue, Cloud, DevOps, Líder Técnico">
+
+    <title>Jeremy Pedraza - Full Stack Engineer</title>
+
+    <!-- Fasto CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #1a5490;
+            --secondary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,139,1152,122.7C1248,107,1344,85,1392,74.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInDown 1s ease 0.2s forwards;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInDown 1s ease 0.4s forwards;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section:nth-child(even) {
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Profile Section */
+        .profile-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .profile-content p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .job-header {
+            margin-bottom: 20px;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .company {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .job-meta {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-meta i {
+            margin-right: 5px;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .job-description li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-category-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-category-title i {
+            font-size: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--light-bg);
+            color: var(--secondary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .education-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .degree {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .institution {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .education-details {
+            color: #7f8c8d;
+        }
+
+        .education-details li {
+            padding: 5px 0;
+            list-style: none;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .education-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-link {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-link:hover {
+            color: var(--accent-color);
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills-container,
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light-bg);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 style="color:#f8f9fa;">Jeremy Iván Pedraza Hernández</h1>
+            <p class="subtitle">Líder Técnico en Desarrollo de Software</p>
+            <p class="tagline">Full Stack Engineer | Clean Architecture | Cloud & DevOps</p>
+
+            <div class="contact-info">
+                <a href="tel:+573177163494" class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>(+57) 317 716 3494</span>
+                </a>
+                <a href="mailto:jeremyivanpedraza@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>jeremyivanpedraza@gmail.com</span>
+                </a>
+                <a href="https://www.linkedin.com/in/jeremy-iván-pedraza-hernández" target="_blank"
+                    class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <span class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Girón, Santander, Colombia</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#perfil" class="nav-link">Perfil</a>
+            <a href="#experiencia" class="nav-link">Experiencia</a>
+            <a href="#habilidades" class="nav-link">Habilidades</a>
+            <a href="#educacion" class="nav-link">Educación</a>
+        </div>
+    </nav>
+
+    <!-- Perfil Profesional -->
+    <section id="perfil" class="section">
+        <div class="container">
+            <h2 class="section-title">Perfil Profesional</h2>
+            <div class="profile-content">
+                <p>
+                    Líder Técnico y Desarrollador de Software con sólida experiencia en el diseño, desarrollo y
+                    liderazgo
+                    de soluciones tecnológicas escalables. Especializado en desarrollo <span class="highlight">full
+                        stack</span>,
+                    arquitecturas modernas y aseguramiento de la calidad del software en entornos productivos.
+                </p>
+                <p>
+                    Experiencia liderando proyectos web y móviles, participando en la planificación técnica, toma de
+                    decisiones
+                    arquitectónicas, implementación de <span class="highlight">Clean Architecture</span>,
+                    <span class="highlight">Arquitectura Hexagonal</span> y <span class="highlight">monolitos
+                        modulares</span>.
+                    Amplio dominio de control de versiones, <span class="highlight">CI/CD</span>, prácticas
+                    <span class="highlight">DevOps</span> y despliegues en entornos
+                    <span class="highlight">cloud (Azure y Google Cloud)</span>.
+                </p>
+                <p>
+                    He trabajado en integraciones empresariales críticas como <span class="highlight">Oracle Simphony
+                        POS</span>,
+                    <span class="highlight">agregadores de delivery (Rappi)</span>, sistemas de
+                    <span class="highlight">facturación electrónica</span>, <span class="highlight">CRM</span> y
+                    <span class="highlight">ERP</span>, garantizando estabilidad, trazabilidad y alineación con
+                    objetivos de negocio.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia Laboral -->
+    <section id="experiencia" class="section">
+        <div class="container">
+            <h2 class="section-title">Experiencia Laboral</h2>
+            <div class="experience-grid">
+                <!-- Experiencia 1 -->
+                <div class="experience-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Líder Técnico en Desarrollo de Software</h3>
+                        <p class="company">SOFTLOGY S.A.S</p>
+                        <div class="job-meta">
+                            <span><i class="far fa-calendar"></i>Agosto 2025 – Actualidad</span>
+                            <span><i class="fas fa-map-marker-alt"></i>Floridablanca, Santander</span>
+                            <span><i class="fas fa-briefcase"></i>Jornada completa · Presencial</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Liderazgo técnico de proyectos de desarrollo de software</li>
+                            <li>Planificación técnica, aseguramiento de la calidad y definición arquitectónica</li>
+                            <li>Desarrollo de aplicaciones full stack (web y móviles)</li>
+                            <li>Implementación de Clean Architecture, Arquitectura Hexagonal y monolitos modulares</li>
+                            <li>Gestión de repositorios con Git, GitHub y GitLab</li>
+                            <li>Implementación de pipelines CI/CD con GitLab</li>
+                            <li>Supervisión de integraciones y despliegues en Azure y Google Cloud</li>
+                            <li>Integraciones con Oracle Simphony POS y Rappi</li>
+                            <li>Coordinación entre equipos técnicos y áreas de negocio</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experiencia 2 -->
+                <div class="experience-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Desarrollador de Software</h3>
+                        <p class="company">SOFTLOGY S.A.S</p>
+                        <div class="job-meta">
+                            <span><i class="far fa-calendar"></i>Febrero 2025 – Agosto 2025</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Desarrollo y mantenimiento de sistemas de facturación electrónica, CRM y aplicaciones
+                                móviles</li>
+                            <li>Desarrollo backend con Laravel (8–12) y NestJS</li>
+                            <li>Diseño e implementación de APIs REST y SOAP</li>
+                            <li>Integraciones con ERPs y plataformas de terceros</li>
+                            <li>Optimización de consultas SQL y automatización de procesos</li>
+                            <li>Resolución de incidencias en entornos productivos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experiencia 3 -->
+                <div class="experience-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Analista de Facturación</h3>
+                        <p class="company">SOFTLOGY S.A.S</p>
+                        <div class="job-meta">
+                            <span><i class="far fa-calendar"></i>Noviembre 2024 – Febrero 2025</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Gestión y validación de procesos de facturación electrónica</li>
+                            <li>Transmisión de documentos conforme a normativas vigentes</li>
+                            <li>Consultas SQL y corrección de inconsistencias</li>
+                            <li>Integraciones vía API con plataformas externas</li>
+                            <li>Soporte técnico a usuarios operativos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experiencia 4 -->
+                <div class="experience-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Programador de Sistemas</h3>
+                        <p class="company">ArriveSafe S.A.S BIC</p>
+                        <div class="job-meta">
+                            <span><i class="far fa-calendar"></i>Julio 2024 – Octubre 2024</span>
+                            <span><i class="fas fa-map-marker-alt"></i>Área Metropolitana de Bucaramanga</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Desarrollo web con PHP y Laravel (8 y 9)</li>
+                            <li>Implementación de frontend con JavaScript y SCSS</li>
+                            <li>Soporte y mejora de aplicaciones existentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experiencia 5 -->
+                <div class="experience-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Analista de TI</h3>
+                        <p class="company">Arintia Group</p>
+                        <div class="job-meta">
+                            <span><i class="far fa-calendar"></i>Septiembre 2023 – Julio 2024</span>
+                            <span><i class="fas fa-map-marker-alt"></i>Área Metropolitana de Bucaramanga</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Administración de infraestructura TI para múltiples empresas</li>
+                            <li>Desarrollo de software interno y aplicativos empresariales</li>
+                            <li>Administración de servidores, hosting, dominios y bases de datos</li>
+                            <li>Gestión de inventario tecnológico y soporte a ERPs</li>
+                            <li>Resolución de incidentes y mantenimiento de hardware</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experiencia 6 -->
+                <div class="experience-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Auxiliar de Soporte de TI</h3>
+                        <p class="company">Sistemas Comerciales SYSCOM S.A.</p>
+                        <div class="job-meta">
+                            <span><i class="far fa-calendar"></i>Diciembre 2022 – Septiembre 2023</span>
+                            <span><i class="fas fa-map-marker-alt"></i>Área Metropolitana de Bucaramanga</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <ul>
+                            <li>Soporte TI corporativo y administración de sistemas</li>
+                            <li>Diagnóstico y solución de incidentes de hardware y software</li>
+                            <li>Desarrollo de aplicaciones internas</li>
+                            <li>Manejo de SQL Server y arquitectura MVC</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades Técnicas -->
+    <section id="habilidades" class="section">
+        <div class="container">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <div class="skills-container">
+                <!-- Backend -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-server"></i>
+                        Backend
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel 8-12</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">NestJS</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">SOAP APIs</span>
+                    </div>
+                </div>
+
+                <!-- Frontend -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-laptop-code"></i>
+                        Frontend
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JavaScript ES6+</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Vue 3</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">SCSS</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Arquitectura -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-project-diagram"></i>
+                        Arquitectura de Software
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Clean Architecture</span>
+                        <span class="skill-tag">Arquitectura Hexagonal</span>
+                        <span class="skill-tag">Monolitos Modulares</span>
+                        <span class="skill-tag">Arquitectura por Capas</span>
+                        <span class="skill-tag">SOLID</span>
+                        <span class="skill-tag">DDD</span>
+                    </div>
+                </div>
+
+                <!-- Integraciones -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-plug"></i>
+                        Integraciones
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Oracle Simphony POS</span>
+                        <span class="skill-tag">Rappi</span>
+                        <span class="skill-tag">Facturación Electrónica (DIAN)</span>
+                        <span class="skill-tag">ERPs</span>
+                        <span class="skill-tag">CRMs</span>
+                    </div>
+                </div>
+
+                <!-- Bases de Datos -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-database"></i>
+                        Bases de Datos
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Optimización SQL</span>
+                        <span class="skill-tag">Modelado de Datos</span>
+                    </div>
+                </div>
+
+                <!-- Cloud & DevOps -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-cloud"></i>
+                        Cloud & DevOps
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Microsoft Azure</span>
+                        <span class="skill-tag">Google Cloud Platform</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">GitLab</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">NGINX</span>
+                    </div>
+                </div>
+
+                <!-- Sistemas y Redes -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-network-wired"></i>
+                        Sistemas & Redes
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Windows Server</span>
+                        <span class="skill-tag">Ubuntu Server</span>
+                        <span class="skill-tag">Debian</span>
+                        <span class="skill-tag">Active Directory</span>
+                        <span class="skill-tag">VLAN</span>
+                        <span class="skill-tag">VPN</span>
+                        <span class="skill-tag">DNS</span>
+                        <span class="skill-tag">Firewall</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educación -->
+    <section id="educacion" class="section">
+        <div class="container">
+            <h2 class="section-title">Educación</h2>
+            <div class="education-grid">
+                <!-- Educación 1 -->
+                <div class="education-card">
+                    <h3 class="degree">Ingeniería de Software y Datos</h3>
+                    <p class="institution">Institución Universitaria Digital de Antioquia</p>
+                    <ul class="education-details">
+                        <li>Estado: En curso</li>
+                        <li>Semestre: Quinto (2026-1)</li>
+                        <li>Modalidad: Virtual</li>
+                        <li>Código SNIES: 116232</li>
+                    </ul>
+                </div>
+
+                <!-- Educación 2 -->
+                <div class="education-card">
+                    <h3 class="degree">Tecnología en Análisis y Desarrollo de Software</h3>
+                    <p class="institution">SENA</p>
+                    <ul class="education-details">
+                        <li>Estado: Certificado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Jeremy Iván Pedraza Hernández</h3>
+            <p>Líder Técnico en Desarrollo de Software | Full Stack Engineer</p>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/jeremy-iván-pedraza-hernández" target="_blank" class="social-link">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/jeremypedraza" target="_blank" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:jeremyivanpedraza@gmail.com" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <p>&copy; 2026 Jeremy Pedraza. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

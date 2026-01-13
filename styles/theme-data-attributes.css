@@ -1,0 +1,248 @@
+/**
+ * ============================================
+ * THEME COLORS - DATA ATTRIBUTES
+ * ============================================
+ * CSS para aplicar colores del sidebar/header/content
+ * siguiendo la paleta Fasto
+ * 
+ * IMPORTANTE:
+ * - Este CSS es solo FALLBACK
+ * - Los estilos INLINE de useLayoutColors prevalecen
+ * - Los estilos inline ya son dark-aware (ajustan colores en dark mode)
+ * - NO usar filtros ni !important para no interferir con estilos inline
+ * ============================================
+ */
+
+/* ========================================
+   SIDEBAR COLORS
+   ======================================== */
+
+/* White (color_1) - Texto NEGRO */
+[data-sidebarbg="color_1"] .default-layout__sidebar {
+  background-color: #FFFFFF;
+}
+[data-sidebarbg="color_1"] .default-layout__logo h2,
+[data-sidebarbg="color_1"] .default-layout__logo span {
+  color: #3d4465 !important;
+}
+
+[data-sidebarbg="color_2"] .default-layout__sidebar {
+  background-color: #42389d;
+}
+
+[data-sidebarbg="color_3"] .default-layout__sidebar {
+  background-color: #43DC80;
+}
+
+[data-sidebarbg="color_4"] .default-layout__sidebar {
+  background-color: #663259;
+}
+
+[data-sidebarbg="color_5"] .default-layout__sidebar {
+  background-color: #ff4961;
+}
+
+[data-sidebarbg="color_6"] .default-layout__sidebar {
+  background-color: #fd7e14;
+}
+
+[data-sidebarbg="color_7"] .default-layout__sidebar {
+  background-color: #ffc107;
+}
+
+[data-sidebarbg="color_8"] .default-layout__sidebar {
+  background-color: #FFFFFF;
+}
+
+[data-sidebarbg="color_9"] .default-layout__sidebar {
+  background-color: #20c997;
+}
+
+[data-sidebarbg="color_10"] .default-layout__sidebar {
+  background-color: #17a2b8;
+}
+
+[data-sidebarbg="color_11"] .default-layout__sidebar {
+  background-color: #6c757d;
+}
+
+[data-sidebarbg="color_12"] .default-layout__sidebar {
+  background-color: #343a40;
+}
+
+[data-sidebarbg="color_13"] .default-layout__sidebar {
+  background-color: #2a2a2a;
+}
+
+[data-sidebarbg="color_14"] .default-layout__sidebar {
+  background-color: #4885ed;
+}
+
+[data-sidebarbg="color_15"] .default-layout__sidebar {
+  background-color: #4cb32b;
+}
+
+/* ========================================
+   HEADER COLORS
+   ======================================== */
+
+[data-headerbg="color_1"] .default-layout__header {
+  background-color: #FFFFFF;
+}
+
+[data-headerbg="color_2"] .default-layout__header {
+  background-color: #42389d;
+}
+
+[data-headerbg="color_3"] .default-layout__header {
+  background-color: #43DC80;
+}
+
+[data-headerbg="color_5"] .default-layout__header {
+  background-color: #ff4961;
+}
+
+[data-headerbg="color_6"] .default-layout__header {
+  background-color: #fd7e14;
+}
+
+[data-headerbg="color_7"] .default-layout__header {
+  background-color: #ffc107;
+}
+
+[data-headerbg="color_9"] .default-layout__header {
+  background-color: #20c997;
+}
+
+[data-headerbg="color_10"] .default-layout__header {
+  background-color: #17a2b8;
+}
+
+[data-headerbg="color_11"] .default-layout__header {
+  background-color: #6c757d;
+}
+
+[data-headerbg="color_12"] .default-layout__header {
+  background-color: #343a40;
+}
+
+[data-headerbg="color_13"] .default-layout__header {
+  background-color: #2a2a2a;
+}
+
+[data-headerbg="color_14"] .default-layout__header {
+  background-color: #4885ed;
+}
+
+[data-headerbg="color_15"] .default-layout__header {
+  background-color: #4cb32b;
+}
+
+/* ========================================
+   NAV HEADER COLORS
+   ======================================== */
+
+[data-nav-headerbg="color_1"] .default-layout__logo {
+  background-color: #FFFFFF;
+}
+
+[data-nav-headerbg="color_2"] .default-layout__logo {
+  background-color: #42389d;
+}
+
+[data-nav-headerbg="color_3"] .default-layout__logo {
+  background-color: #43DC80;
+}
+
+[data-nav-headerbg="color_7"] .default-layout__logo {
+  background-color: #ffc107;
+}
+
+[data-nav-headerbg="color_11"] .default-layout__logo {
+  background-color: #6c757d;
+}
+
+[data-nav-headerbg="color_12"] .default-layout__logo {
+  background-color: #343a40;
+}
+
+/* ========================================
+   CONTENT BACKGROUND COLORS
+   ======================================== */
+
+[data-bodybg="color_1"] .default-layout__content {
+  background-color: #FFFFFF;
+}
+
+[data-bodybg="color_2"] .default-layout__content {
+  background-color: #42389d;
+}
+
+[data-bodybg="color_3"] .default-layout__content {
+  background-color: #43DC80;
+}
+
+[data-bodybg="color_4"] .default-layout__content {
+  background-color: #663259;
+}
+
+[data-bodybg="color_5"] .default-layout__content {
+  background-color: #ff4961;
+}
+
+[data-bodybg="color_6"] .default-layout__content {
+  background-color: #fd7e14;
+}
+
+[data-bodybg="color_7"] .default-layout__content {
+  background-color: #ffc107;
+}
+
+[data-bodybg="color_8"] .default-layout__content {
+  background-color: #FFFFFF;
+}
+
+[data-bodybg="color_9"] .default-layout__content {
+  background-color: #20c997;
+}
+
+[data-bodybg="color_10"] .default-layout__content {
+  background-color: #17a2b8;
+}
+
+[data-bodybg="color_11"] .default-layout__content {
+  background-color: #6c757d;
+}
+
+[data-bodybg="color_12"] .default-layout__content {
+  background-color: #343a40;
+}
+
+[data-bodybg="color_13"] .default-layout__content {
+  background-color: #2a2a2a;
+}
+
+[data-bodybg="color_14"] .default-layout__content {
+  background-color: #4885ed;
+}
+
+[data-bodybg="color_15"] .default-layout__content {
+  background-color: #4cb32b;
+}
+
+/* ========================================
+   TRANSICIONES SUAVES
+   ======================================== */
+
+.default-layout__sidebar,
+.default-layout__header,
+.default-layout__content,
+.default-layout__logo {
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+.default-layout__logo h2,
+.default-layout__logo span,
+.user-name {
+  transition: color 0.3s ease !important;
+}
